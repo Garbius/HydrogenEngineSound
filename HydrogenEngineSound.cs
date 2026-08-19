@@ -41,7 +41,7 @@ namespace EngineSound
     {
         public static void Postfix(MyHydrogenEngine __instance)
         {
-            if (__instance.m_soundEmitter != null && Sandbox.Game.World.MySector.MainCamera != null)
+            if (__instance.SoundEmitter != null && Sandbox.Game.World.MySector.MainCamera != null)
             {
                 __instance.MarkForUpdate();
             }
@@ -59,12 +59,12 @@ namespace EngineSound
         // When testing, this was run from MyGasFueledPowerProducer.UpdateBeforeSimulation. I'm guessing we'll want it in MyHydrogenEngine.
         public static void UpdateSoundState(this MyHydrogenEngine _this)
         {
-            if (!MySandboxGame.IsGameReady || _this.m_soundEmitter == null || !_this.IsWorking)
+            if (!MySandboxGame.IsGameReady || _this.SoundEmitter == null || !_this.IsWorking)
             {
                 return;
             }
 
-            if (_this.m_soundEmitter.Sound != null && _this.m_soundEmitter.Sound.IsPlaying)
+            if (_this.SoundEmitter.Sound != null && _this.SoundEmitter.Sound.IsPlaying)
             {
                 if (!_m_lastOutput.ContainsKey(_this))
                     _m_lastOutput.Add(_this, 0f);
@@ -79,9 +79,9 @@ namespace EngineSound
                     _m_lastOutput[_this] = rpm;
 
                     float semitones = 8f * rpm - 6f;
-                    _this.m_soundEmitter.Sound.FrequencyRatio = MyAudio.Static.SemitonesToFrequencyRatio(semitones);
+                    _this.SoundEmitter.Sound.FrequencyRatio = MyAudio.Static.SemitonesToFrequencyRatio(semitones);
 
-                    _this.m_soundEmitter.Sound.VolumeMultiplier = .8f + rpm;
+                    _this.SoundEmitter.Sound.VolumeMultiplier = .8f + rpm;
 
                     _this.MarkForUpdate();
                 }
